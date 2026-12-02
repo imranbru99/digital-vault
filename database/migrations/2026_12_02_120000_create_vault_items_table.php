@@ -1,0 +1,25 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('vault_items', function (Blueprint $table) {
+            $table->id();
+            $table->string('item');
+            $table->text('why')->nullable();
+            $table->string('heir');
+            $table->date('checked_on')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('vault_items');
+    }
+};
